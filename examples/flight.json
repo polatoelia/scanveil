@@ -1,0 +1,11 @@
+{
+  "comment": "Camera path for examples/demo/plant.json. Metres: x, y in plan from the centre of the cloud, z above the ground. Run 'scanveil plan' to see the grid.",
+  "eye": [[-6, -19, 2.0], [-3, -15, 4.0], [6, -17, 9.0], [17, -15, 15.0]],
+  "target": [[-1, -5, 1.4], [0, -3, 2.0], [0, -1, 2.6], [0, 1, 2.6]],
+  "fov": 70,
+  "seconds": 10,
+  "smooth": true,
+  "spacing": 0.035,
+  "fog": 180,
+  "light": 1.0
+}

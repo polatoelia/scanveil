@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# temporary video frames
+.*-frames/
+
+# never commit real survey data by mistake: sample data in this repository is synthetic
+*.e57
+*.las
+*.laz
+*.npy
+*.npz
+*.rcp
+*.rcs

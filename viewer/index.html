@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>scanveil viewer</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { margin: 0; height: 100%; background: #0e1116; color: #d8dee6;
+      font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+    .bar { position: fixed; left: 16px; bottom: 16px; display: flex; gap: 8px; align-items: center;
+      flex-wrap: wrap; background: rgba(14, 17, 22, 0.8); padding: 8px 10px; border-radius: 8px; }
+    button { font: inherit; color: inherit; background: #1d232c; border: 1px solid #39424f; border-radius: 6px;
+      padding: 6px 10px; cursor: pointer; }
+    button[aria-pressed="true"] { background: #2f3a48; border-color: #8aa0b8; }
+    button:disabled { opacity: 0.4; cursor: default; }
+    .status { opacity: 0.75; }
+    .error { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <canvas id="cloud" aria-label="Interactive point cloud: drag to rotate, scroll to zoom"></canvas>
+  <div class="bar">
+    <button id="orbit" aria-pressed="true">Orbit</button>
+    <button id="inside" aria-pressed="false">Inside</button>
+    <span class="status" id="status">Loading…</span>
+  </div>
+  <script type="module">
+    import { createViewer } from "./scanveil-viewer.js";
+
+    // ?src=path/to/cloud.json loads another cloud; the default is the synthetic demo plant
+    const src = new URLSearchParams(location.search).get("src") || "../examples/demo/plant.json";
+    const status = document.getElementById("status");
+    const buttons = { orbit: document.getElementById("orbit"), inside: document.getElementById("inside") };
+
+    try {
+      const viewer = await createViewer(document.getElementById("cloud"), {
+        src,
+        onProgress: (k, n) => { status.textContent = k < n ? `Detail ${k}/${n}…` : "Drag to rotate · scroll to zoom"; },
+      });
+      if (viewer.info.synthetic) document.title = "scanveil viewer — synthetic demo plant";
+      if (!viewer.info.viewpoint) buttons.inside.disabled = true;
+      for (const [mode, button] of Object.entries(buttons)) {
+        button.addEventListener("click", () => {
+          if (!viewer.setMode(mode)) return;
+          for (const [m, b] of Object.entries(buttons)) b.setAttribute("aria-pressed", String(m === mode));
+        });
+      }
+    } catch (err) {
+      document.body.insertAdjacentHTML("beforeend", `<div class="error"></div>`);
+      document.querySelector(".error").textContent = `Could not show the cloud: ${err.message}`;
+      status.textContent = "";
+    }
+  </script>
+</body>
+</html>

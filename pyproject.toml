@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scanveil"
+version = "0.1.0"
+description = "Publish laser-scan point clouds on the web without revealing where they were taken."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Elia Polato" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "laspy[lazrs]>=2.4",
+]
+keywords = ["point cloud", "laser scanning", "lidar", "e57", "las", "webgl", "surveying", "aec", "anonymization"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: JavaScript",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Multimedia :: Graphics :: 3D Rendering",
+]
+
+[project.optional-dependencies]
+e57 = ["pye57>=0.4"]
+video = ["pillow>=10", "imageio-ffmpeg>=0.5"]
+all = ["scanveil[e57,video]"]
+
+[project.scripts]
+scanveil = "scanveil.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/polatoelia/scanveil"
+Issues = "https://github.com/polatoelia/scanveil/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scanveil"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["examples/demo", "docs"]
